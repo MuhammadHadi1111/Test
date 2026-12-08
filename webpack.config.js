@@ -1,14 +1,17 @@
 const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin'); // <== TAMBAH INI
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+const production = process.env.NODE_ENV === 'production';
 
 module.exports = {
-  entry: './main.js', // Entry point JS utama
+  mode: production ? 'production' : 'development',
+  entry: path.resolve(__dirname, 'main.js'),
   output: {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'dist'),
     clean: true
   },
-  mode: 'production',
+  devtool: production ? false : 'source-map',
   module: {
     rules: [
       {
@@ -16,21 +19,20 @@ module.exports = {
         use: ['style-loader', 'css-loader']
       },
       {
-        test: /\.js$/,
+        test: /\.js$/i,
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
-          options: {
-            presets: ['@babel/preset-env']
-          }
+          options: { presets: ['@babel/preset-env'] }
         }
       }
     ]
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: 'index.html', // Ambil dari file index.html asli
-      inject: 'body' // Sisipkan script di akhir body
-    })
-  ]
+  plugins: [new HtmlWebpackPlugin({ template: path.resolve(__dirname, 'index.html') })],
+  devServer: {
+    static: path.resolve(__dirname, 'dist'),
+    historyApiFallback: true,
+    hot: true,
+    port: 3000
+  }
 };
