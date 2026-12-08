@@ -1,129 +1,44 @@
-# 🤖 Chatbot AI
+# Orbit — your AI workspace
 
-A fully responsive, beautifully designed ChatGPT-style chatbot web app built with **vanilla HTML, CSS, and JavaScript**. This project mimics the modern UX of ChatGPT, complete with Markdown rendering, syntax highlighting, LaTeX math formatting, session history, and real-time streaming response.
+Orbit is a responsive, browser-based AI chat workspace built with vanilla JavaScript. Bring a provider key, choose a model, and start chatting. There is no application server in the request path: the browser calls the provider directly.
 
----
+## Get started
 
-## ✨ Features
+1. Install dependencies with `npm install`.
+2. Start the development server with `npm run dev`, or create a production build with `npm run build`.
+3. Open the app and choose **Workspace settings** in the sidebar.
+4. Choose a provider, paste your API key, select a model, and save.
 
-| Feature                         | Description                                                                 |
-|----------------------------------|-----------------------------------------------------------------------------|
-| 💬 **Streaming Chat UI**         | Responses appear in real-time like ChatGPT                                 |
-| 📑 **Chat History**              | Sidebar with rename, delete, and restore sessions                          |
-| 🌙 **Dark Mode UI**              | Sleek, modern dark UI with blur and depth                                  |
-| 🧠 **Markdown Support**          | Render formatted text, links, bold, italics, lists                         |
-| 💡 **Syntax Highlighting**       | Highlight code blocks using PrismJS                                        |
-| 📋 **Copy Code Button**          | Instant copy-to-clipboard for all code blocks                              |
-| 📐 **Math LaTeX Support**        | Render equations using MathJax `$E = mc^2$`                                |
-| 🛑 **Stop Generating Button**    | Stop AI response mid-way with one click                                    |
-| 💾 **LocalStorage Support**      | Persists all chat sessions locally                                         |
-| ⚙️ **No Framework Used**         | 100% Vanilla JS, CSS, and HTML                                             |
+OpenRouter is the default and offers a choice of compatible models. OpenAI is also available. Choose **Custom OpenAI-compatible endpoint** to provide an HTTPS chat-completions URL and model identifier for another compatible service.
 
----
+## What makes Orbit different
 
-## 📂 Project Structure
+- **Conversation styles:** switch between Balanced, Learning coach, Maker mode, Keep it brief, and Creative spark. The selected style guides the next request.
+- **Idea starters:** jump into a learning detour, a project plan, a code review, or a fresh creative prompt.
+- **Local conversation library:** search and revisit prior chats, with one-click removal.
+- **Markdown export:** download a conversation as a `.md` file.
+- **Markdown and code:** readable formatting, fenced code blocks, and one-click code copying.
+- **Streaming and stop:** watch responses arrive as they are generated and stop a response whenever you like.
+- **A workspace that adapts:** responsive mobile navigation and a saved light/dark theme.
+- **Keyboard flow:** press Enter to send, Shift+Enter for a line break, and Ctrl/⌘+K to start a fresh chat.
 
-```text
-chatbot-ai/
-├── index.html     # Main layout
-├── style.css      # Dark theme and modern styling
-└── main.js        # Chat logic, rendering, and session handling
-```
+## Key and privacy notes
 
----
+The API key is kept in `sessionStorage`, so it is cleared when the browser tab session ends. It is not written into the chat history or sent to an Orbit server. Requests go from the browser directly to the selected AI provider. A browser-based key is still accessible to the browser and its extensions; use a key with appropriate provider-side limits, and do not deploy this pattern for a shared or public multi-user service. For a production service, keep provider credentials on a trusted backend.
 
-## 📸 Screenshots
+Conversation text and provider preferences are stored locally in this browser using `localStorage`. Removing browser data will remove those conversations. No account or cloud sync is included.
 
-<img width="1918" height="968" alt="image" src="https://github.com/user-attachments/assets/fb7fd7a7-ebd0-4b39-b9e5-6cb273c17d16" />
-<img width="1919" height="968" alt="image" src="https://github.com/user-attachments/assets/c82933bb-2c11-440c-a24b-7a8e483b8a8a" />
+## Provider compatibility
 
----
+- OpenRouter uses `https://openrouter.ai/api/v1/chat/completions`.
+- OpenAI uses `https://api.openai.com/v1/chat/completions`.
+- Custom endpoints must accept an OpenAI-compatible streaming chat-completions request, bearer authorization, and server-sent events. Your provider may require CORS to allow the app's origin.
 
-## 📚 How It Works
+Some models, endpoints, and keys have provider-specific access, billing, or rate limits. If a request fails, check those settings with your provider. Orbit does not proxy or validate keys on a server.
 
-### 💡 Chat Session Lifecycle
+## Project commands
 
-1. User types a message  
-2. Session created (if not exists)  
-3. Message stored in `localStorage`  
-4. AI response streamed word-by-word  
-5. Markdown → HTML conversion via custom parser  
-6. Code blocks rendered & highlighted  
-7. Session persists on reload  
+- `npm run dev` — local development server
+- `npm run build` — production bundle in `dist/`
 
----
-
-## 🧪 Technology Stack
-
-| Category       | Tech Used                     | Purpose                              |
-|----------------|-------------------------------|--------------------------------------|
-| 💻 Frontend     | HTML5, CSS3, JavaScript       | Core UI, styling, behavior           |
-| 🎨 Styling      | Pure CSS (no framework)       | Dark mode, animations, layout        |
-| 🧠 AI Chat      | Any chat-completion API       | Handles streaming responses          |
-| 📚 Markdown     | Custom parser in `main.js`    | Parses `**bold**`, `*italic*`, etc.  |
-| 🔣 Highlighting | PrismJS                       | Code syntax highlight for JS, HTML   |
-| 📐 Math         | MathJax                       | Render LaTeX math formulas           |
-| 🌐 Deployment   | Vercel                        | Instant hosting                      |
-
----
-
-## 🛠 Getting Started
-
-1. **Clone the Repo**
-git clone https://github.com/FikriAnwar0/chatbot-ai.git
-cd chatbot-ai
-
-
-2. **Open in Browser**
-Just open index.html in your browser
-start index.html
-
-
-3. **Customize if Needed**
-
-- Change model or API key inside `main.js`
-- Modify style in `style.css`
-
----
-
-## 🎨 Customization Guide
-
-| Component     | File         | What You Can Customize                        |
-|---------------|--------------|-----------------------------------------------|
-| 🎨 Colors     | `style.css`  | Primary color, background, scrollbar, etc.    |
-| 💬 Chat flow | `main.js`    | Message formatting, session logic             |
-| 🚀 API        | `main.js`    | Endpoint, model, headers                      |
-| 🖼 UI Layout  | `index.html` | HTML structure, icons, accessibility          |
-
----
-
-## 📖 FAQ
-
-> ❓ **Apakah chatbot ini bekerja offline?**  
-🔸 Tidak, karena ia bergantung pada API eksternal untuk AI reply.
-
-> ❓ **Apakah ini bisa dipakai dengan model selain GPT?**  
-🔸 Ya! Kamu cukup ubah endpoint dan nama model di `main.js`.
-
-> ❓ **Apakah ini aman digunakan?**  
-🔸 Ya. Data tersimpan lokal (via `localStorage`), tidak dikirim ke server lain selain endpoint AI.
-
----
-
-## 📃 License
-
-MIT License © [FikriAnwar0](https://github.com/FikriAnwar0)
-
----
-
-## 🙌 Acknowledgements
-
-Thanks to:
-- [Font Awesome](https://fontawesome.com)
-- [MathJax](https://www.mathjax.org/)
-- [PrismJS](https://prismjs.com/)
-- Open Source ❤️
-
----
-
-> ⭐ Jangan lupa kasih ⭐ star repo ini jika kamu suka. Pull requests dan kolaborasi sangat diterima!
+Orbit is an independent project. Provider and model names are trademarks of their respective owners.

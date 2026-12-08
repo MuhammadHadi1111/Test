@@ -1,119 +1,97 @@
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chatbot AI</title>
-
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-
-<body>
-  <!-- Sidebar -->
-  <aside class="chat-sidebar-wrapper" id="sidebar-wrapper">
-    <nav class="chat-sidebar">
-      <div class="sidebar-header">
-        <i class="fas fa-robot"></i>
-      </div>
-
-      <div class="sidebar-scroll">
-        <ul class="sidebar-menu">
-          <li id="new-chat-btn"><i class="fas fa-plus"></i> <span>Obrolan baru</span></li>
-        </ul>
-
-        <div class="chat-history-wrapper">
-          <h4>Obrolan</h4>
-          <nav class="chat-history" id="chat-history"></nav>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="A thoughtful AI workspace for ideas, research, and making things." />
+    <title>Orbit — your AI workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Chat navigation">
+        <a class="brand" href="#" aria-label="Orbit home"><span class="brand-mark">✳</span><span>orbit</span></a>
+        <button class="new-chat-button" id="new-chat" type="button"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
+        <label class="history-search"><span>⌕</span><input id="history-search" type="search" placeholder="Find a conversation" aria-label="Find a conversation" /></label>
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="conversation-list" id="conversation-list" aria-label="Conversation history"></nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-dot"></span><span>Your chats stay on this device</span></div>
+          <button class="profile-button" id="open-settings" type="button"><span class="avatar">O</span><span class="profile-copy"><strong>Workspace settings</strong><small id="provider-label">Connect an AI provider</small></span><span class="profile-chevron">↗</span></button>
         </div>
+      </aside>
 
-        <div class="sidebar-footer">
-          <h4>Pengaturan</h4>
-          <ul class="sidebar-settings">
-            <li>
-              <a href="#" id="clear-all-btn" class="setting-link">
-                <i class="fas fa-trash-alt"></i> Hapus semua obrolan
-              </a>
-            </li>
-            <li>
-              <a href="#" class="setting-link">
-                <i class="fas fa-sign-out-alt"></i> Keluar
-              </a>
-            </li>
-          </ul>
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open menu">☰</button>
+          <div class="crumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="topbar-title">New conversation</strong></div>
+          <div class="topbar-actions">
+            <span class="connection-pill" id="connection-pill"><i></i><span>Not connected</span></span>
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">☼</button>
+            <button class="icon-button" id="export-chat" type="button" aria-label="Export conversation" title="Export conversation">↧</button>
+          </div>
+        </header>
+
+        <section class="conversation-view" id="conversation-view" aria-live="polite">
+          <div class="welcome" id="welcome-screen">
+            <div class="welcome-orbit"><span></span><i>✳</i></div>
+            <p class="eyebrow">A LITTLE SPACE TO THINK</p>
+            <h1>Good ideas start<br />with <span>a better question.</span></h1>
+            <p class="welcome-copy">Bring a half-formed thought, a big project, or a tiny curiosity.<br class="desktop-break" /> We'll figure out the next step together.</p>
+            <div class="starter-grid" id="starter-grid">
+              <button class="starter-card" data-prompt="Help me turn a messy idea into a clear plan"><span class="starter-icon lavender">↗</span><strong>Find the shape of an idea</strong><small>Turn a rough thought into a clear plan</small></button>
+              <button class="starter-card" data-prompt="Teach me something surprising about the ocean"><span class="starter-icon mint">◌</span><strong>Go down a rabbit hole</strong><small>Learn something you didn't know to ask</small></button>
+              <button class="starter-card" data-prompt="Review this code and suggest a cleaner approach"><span class="starter-icon peach">⌘</span><strong>Make something better</strong><small>Untangle code, writing, or a workflow</small></button>
+              <button class="starter-card" data-prompt="Give me three unexpected ideas for a memorable weekend"><span class="starter-icon blue">✦</span><strong>Surprise me</strong><small>Get a fresh perspective on anything</small></button>
+            </div>
+            <button class="setup-nudge" id="welcome-settings" type="button"><span>✦</span> Add your API key to bring Orbit to life <span>→</span></button>
+          </div>
+          <div class="message-list" id="message-list"></div>
+        </section>
+
+        <footer class="composer-area">
+          <div class="composer-wrap">
+            <div class="composer-tools">
+              <label class="mode-select"><span>✧</span><select id="mode-select" aria-label="Assistant style"><option value="balanced">Balanced</option><option value="learn">Learning coach</option><option value="maker">Maker mode</option><option value="brief">Keep it brief</option><option value="creative">Creative spark</option></select><span class="select-caret">⌄</span></label>
+              <span class="composer-hint">Shift + Enter for a new line</span>
+            </div>
+            <textarea id="chat-input" rows="1" placeholder="Ask anything, or start with a thought…" aria-label="Message Orbit"></textarea>
+            <div class="composer-bottom">
+              <span class="composer-footnote"><span>↳</span> Orbit can make mistakes. Keep your good judgment.</span>
+              <div class="send-controls"><button class="stop-button hidden" id="stop-button" type="button" aria-label="Stop response">■</button><button class="send-button" id="send-button" type="button" aria-label="Send message">↑</button></div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-card" id="settings-form">
+        <button class="dialog-close" id="close-settings" type="button" aria-label="Close settings">×</button>
+        <div class="dialog-mark">✳</div>
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h2 id="settings-title">Connect your AI</h2>
+        <p class="dialog-intro">Use your own API key. Orbit sends requests directly from this browser to your chosen provider; your key is kept for this tab only.</p>
+        <label class="field-label" for="provider-select">Provider</label>
+        <select class="field-control" id="provider-select"><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="custom">Custom OpenAI-compatible endpoint</option></select>
+        <label class="field-label" for="api-key">API key</label>
+        <div class="key-field"><input class="field-control" id="api-key" type="password" autocomplete="off" placeholder="Paste your secret key" /><button id="reveal-key" type="button" aria-label="Show API key">Show</button></div>
+        <div id="custom-fields" class="custom-fields hidden">
+          <label class="field-label" for="api-endpoint">API endpoint</label><input class="field-control" id="api-endpoint" type="url" placeholder="https://your-provider.example/v1/chat/completions" />
+          <label class="field-label" for="api-model">Model name</label><input class="field-control" id="api-model" type="text" placeholder="provider/model-name" />
         </div>
-      </div>
-    </nav>
-  </aside>
+        <label class="field-label" for="model-select">Model</label>
+        <select class="field-control" id="model-select"><option value="openai/gpt-4o-mini">GPT-4o mini · OpenRouter</option><option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku · OpenRouter</option><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash · OpenRouter</option></select>
+        <p class="security-note"><span>◈</span> Your key is never sent to Orbit's servers. Treat this browser like any other place you enter a secret.</p>
+        <p class="settings-error" id="settings-error" role="alert"></p>
+        <div class="dialog-actions"><button class="secondary-button" id="forget-key" type="button">Disconnect</button><button class="primary-button" id="save-settings" type="button">Save connection <span>→</span></button></div>
+      </form>
+    </dialog>
 
-  <!-- Tombol Burger -->
-  <button class="burger" id="burger-btn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
-    <span class="bar top"></span>
-    <span class="bar middle"></span>
-    <span class="bar bottom"></span>
-  </button>
-
-  <!-- Kontainer Utama -->
-  <main class="chat-container">
-    <header class="chat-header">
-      <h1>Chatbot AI</h1>
-    </header>
-
-    <section class="chat-messages" id="chat-messages">
-      <div id="output"></div>
-    </section>
-
-    <section class="chat-input-container">
-      <textarea id="chat-input" rows="1" placeholder="Tulis pesan..." aria-label="Pesan"></textarea>
-      <div id="send-stop-wrapper">
-        <button id="send-btn" title="Kirim" aria-label="Kirim Pesan">
-          <i class="fas fa-arrow-up"></i>
-        </button>
-        <button id="stop-btn" class="hidden" title="Hentikan" aria-label="Hentikan Respons">
-          <i class="fas fa-stop"></i>
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Modal Konfirmasi Hapus Obrolan -->
-  <div id="confirm-modal" class="modal hidden">
-    <div class="modal-content">
-      <h3>Hapus obrolan?</h3>
-      <p>Ini akan menghapus <strong id="modal-chat-title">judul obrolan</strong>.</p>
-      <p class="note">Kunjungi <a href="#">pengaturan</a> untuk menghapus memori apa pun yang tersimpan selama obrolan ini.</p>
-      <div class="modal-actions">
-        <button id="cancel-delete-btn" class="btn cancel">Batal</button>
-        <button id="confirm-delete-btn" class="btn delete">Hapus</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Konfirmasi Hapus Semua -->
-  <div id="confirm-clear-all-modal" class="modal hidden">
-    <div class="modal-content">
-      <h3>Hapus semua obrolan?</h3>
-      <p>Semua riwayat chat akan dihapus secara permanen.</p>
-      <div class="modal-actions">
-        <button id="cancel-clear-all" class="btn cancel">Batal</button>
-        <button id="confirm-clear-all" class="btn delete">Hapus Semua</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bundle hasil Webpack -->
-  <script src="bundle.js"></script>
-
-  <!-- PrismJS Syntax Highlighting -->
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
-</body>
-
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
