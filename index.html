@@ -3,54 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101114" />
-    <meta name="description" content="A thoughtful AI workspace for ideas, research, and making things." />
-    <title>Orbit — your AI workspace</title>
+    <meta name="theme-color" content="#f6f3e9" />
+    <meta name="description" content="Orbit is a quiet workspace for ideas, research, and useful conversations." />
+    <title>Orbit — a space for thought</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Chat navigation">
-        <a class="brand" href="#" aria-label="Orbit home"><span class="brand-mark">✳</span><span>orbit</span></a>
-        <button class="new-chat-button" id="new-chat" type="button"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
-        <label class="history-search"><span>⌕</span><input id="history-search" type="search" placeholder="Find a conversation" aria-label="Find a conversation" /></label>
-        <div class="sidebar-label">PINNED</div>
+      <aside class="sidebar" id="sidebar" aria-label="Conversation navigation">
+        <header class="brand-lockup">
+          <a class="brand" href="#" aria-label="Orbit home"><span class="brand-mark" aria-hidden="true">O</span><span>Orbit</span></a>
+          <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close sidebar">×</button>
+        </header>
+
+        <button class="new-thread" id="new-chat" type="button"><span aria-hidden="true">＋</span><span>New conversation</span><kbd>⌘ K</kbd></button>
+
+        <label class="history-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="history-search" type="search" placeholder="Find a conversation" aria-label="Find a conversation" />
+        </label>
+
+        <div class="history-heading" id="pinned-heading">Pinned</div>
         <nav class="conversation-list pinned-list" id="pinned-list" aria-label="Pinned conversations"></nav>
-        <div class="sidebar-label recent-label">RECENT</div>
+
+        <div class="history-heading" id="recent-heading">Recent</div>
         <nav class="conversation-list recent-list" id="conversation-list" aria-label="Recent conversations"></nav>
-        <div class="sidebar-bottom">
-          <div class="privacy-note"><span class="privacy-dot"></span><span>Your chats stay on this device</span></div>
-          <button class="profile-button" id="open-settings" type="button"><span class="avatar">O</span><span class="profile-copy"><strong>Workspace settings</strong><small id="provider-label">Connect an AI provider</small></span><span class="profile-chevron">↗</span></button>
+
+        <div class="sidebar-footer">
+          <div class="local-status"><span aria-hidden="true"></span><span>Saved on this device</span></div>
+          <button class="profile-button" id="open-settings" type="button">
+            <span class="avatar" aria-hidden="true">O</span>
+            <span class="profile-copy"><strong>Connection</strong><small id="provider-label">Add a provider</small></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
       </aside>
 
       <main class="main-panel">
         <header class="topbar">
-          <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open menu">☰</button>
-          <div class="crumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="topbar-title">New conversation</strong><button class="rename-chat" id="rename-chat" type="button" aria-label="Rename conversation" title="Rename conversation">⌁</button></div>
+          <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open sidebar">☰</button>
+          <div class="context-line">
+            <span>Workspace</span>
+            <span class="context-divider">/</span>
+            <strong id="topbar-title">New conversation</strong>
+            <button class="rename-button" id="rename-chat" type="button" aria-label="Rename conversation">Rename</button>
+          </div>
           <div class="topbar-actions">
             <span class="connection-pill" id="connection-pill"><i></i><span>Not connected</span></span>
-            <button class="icon-button" id="notes-button" type="button" aria-label="Open saved field notes" title="Saved field notes">▤</button>
-            <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">☼</button>
-            <button class="icon-button" id="export-chat" type="button" aria-label="Export conversation" title="Export conversation">↧</button>
+            <button class="icon-button" id="notes-button" type="button" aria-label="Open field notes" title="Field notes">Field notes</button>
+            <button class="icon-button square-icon" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">☼</button>
+            <button class="icon-button square-icon" id="export-chat" type="button" aria-label="Export conversation" title="Export conversation">↓</button>
           </div>
         </header>
 
         <section class="conversation-view" id="conversation-view" aria-live="polite">
           <div class="welcome" id="welcome-screen">
-            <div class="welcome-orbit"><span></span><i>✳</i></div>
-            <p class="eyebrow">A LITTLE SPACE TO THINK</p>
-            <h1>Good ideas start<br />with <span>a better question.</span></h1>
-            <p class="welcome-copy">Bring a half-formed thought, a big project, or a tiny curiosity.<br class="desktop-break" /> We'll figure out the next step together.</p>
+            <div class="edition-mark" aria-hidden="true"><span>O</span><small>01</small></div>
+            <p class="eyebrow">A SPACE FOR WORKING THOUGHTS</p>
+            <h1>Start with a question,<br /><em>follow it somewhere useful.</em></h1>
+            <p class="welcome-copy">Bring an unfinished idea, a difficult passage, or a practical problem.<br class="desktop-break" /> We’ll take the next step with care.</p>
+
             <div class="starter-grid" id="starter-grid">
-              <button class="starter-card" data-prompt="Help me turn a messy idea into a clear plan"><span class="starter-icon lavender">↗</span><strong>Find the shape of an idea</strong><small>Turn a rough thought into a clear plan</small></button>
-              <button class="starter-card" data-prompt="Teach me something surprising about the ocean"><span class="starter-icon mint">◌</span><strong>Go down a rabbit hole</strong><small>Learn something you didn't know to ask</small></button>
-              <button class="starter-card" data-prompt="Review this code and suggest a cleaner approach"><span class="starter-icon peach">⌘</span><strong>Make something better</strong><small>Untangle code, writing, or a workflow</small></button>
-              <button class="starter-card" data-prompt="Give me three unexpected ideas for a memorable weekend"><span class="starter-icon blue">✦</span><strong>Surprise me</strong><small>Get a fresh perspective on anything</small></button>
+              <button class="starter-card" data-prompt="Help me turn a messy idea into a clear plan" type="button"><span class="starter-number">01</span><span><strong>Shape an idea</strong><small>Move from rough notes to a practical plan.</small></span></button>
+              <button class="starter-card" data-prompt="Teach me something surprising about the ocean" type="button"><span class="starter-number">02</span><span><strong>Follow a curiosity</strong><small>Explore a subject without a fixed outcome.</small></span></button>
+              <button class="starter-card" data-prompt="Review this code and suggest a cleaner approach" type="button"><span class="starter-number">03</span><span><strong>Work through a problem</strong><small>Untangle code, writing, or a workflow.</small></span></button>
+              <button class="starter-card" data-prompt="Give me three unexpected ideas for a memorable weekend" type="button"><span class="starter-number">04</span><span><strong>Change perspective</strong><small>Find a useful option you hadn’t considered.</small></span></button>
             </div>
-            <button class="setup-nudge" id="welcome-settings" type="button"><span>✦</span> Add your API key to bring Orbit to life <span>→</span></button>
+
+            <button class="setup-link" id="welcome-settings" type="button">Add your API key to begin <span aria-hidden="true">→</span></button>
           </div>
           <div class="message-list" id="message-list"></div>
         </section>
@@ -58,50 +80,82 @@
         <footer class="composer-area">
           <div class="composer-wrap">
             <div class="composer-tools">
-              <label class="mode-select"><span>✧</span><select id="mode-select" aria-label="Assistant style"><option value="balanced">Balanced</option><option value="learn">Learning coach</option><option value="maker">Maker mode</option><option value="brief">Keep it brief</option><option value="creative">Creative spark</option></select><span class="select-caret">⌄</span></label>
+              <label class="mode-select">
+                <span aria-hidden="true">Mode</span>
+                <select id="mode-select" aria-label="Assistant style">
+                  <option value="balanced">Balanced</option>
+                  <option value="learn">Learning coach</option>
+                  <option value="maker">Maker</option>
+                  <option value="brief">Brief</option>
+                  <option value="creative">Creative</option>
+                </select>
+              </label>
               <span class="composer-hint">Shift + Enter for a new line</span>
             </div>
-            <textarea id="chat-input" rows="1" placeholder="Ask anything, or start with a thought…" aria-label="Message Orbit"></textarea>
+            <textarea id="chat-input" rows="1" placeholder="Ask anything, or begin with a thought…" aria-label="Message Orbit"></textarea>
             <div class="composer-bottom">
-              <span class="composer-footnote"><span>↳</span> Orbit can make mistakes. Keep your good judgment.</span>
-              <div class="send-controls"><button class="stop-button hidden" id="stop-button" type="button" aria-label="Stop response">■</button><button class="send-button" id="send-button" type="button" aria-label="Send message">↑</button></div>
+              <span class="composer-footnote">Answers can be wrong. Check important details.</span>
+              <div class="send-controls">
+                <button class="stop-button hidden" id="stop-button" type="button" aria-label="Stop response">Stop</button>
+                <button class="send-button" id="send-button" type="button" aria-label="Send message">→</button>
+              </div>
             </div>
           </div>
         </footer>
       </main>
     </div>
+
     <div class="mobile-scrim" id="mobile-scrim"></div>
 
-    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
-      <form method="dialog" class="settings-card" id="settings-form">
+    <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-card" id="settings-form">
         <button class="dialog-close" id="close-settings" type="button" aria-label="Close settings">×</button>
-        <div class="dialog-mark">✳</div>
-        <p class="eyebrow">MAKE IT YOURS</p>
-        <h2 id="settings-title">Connect your AI</h2>
-        <p class="dialog-intro">Use your own API key. Orbit sends requests directly from this browser to your chosen provider; your key is kept for this tab only.</p>
+        <p class="eyebrow">Connection</p>
+        <h2 id="settings-title">Add an AI provider</h2>
+        <p class="dialog-intro">Requests go directly from this browser to the provider you choose. The key remains in this tab’s session.</p>
+
         <label class="field-label" for="provider-select">Provider</label>
-        <select class="field-control" id="provider-select"><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="custom">Custom OpenAI-compatible endpoint</option></select>
+        <select class="field-control" id="provider-select">
+          <option value="openrouter">OpenRouter</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Custom OpenAI-compatible endpoint</option>
+        </select>
+
         <label class="field-label" for="api-key">API key</label>
-        <div class="key-field"><input class="field-control" id="api-key" type="password" autocomplete="off" placeholder="Paste your secret key" /><button id="reveal-key" type="button" aria-label="Show API key">Show</button></div>
-        <div id="custom-fields" class="custom-fields hidden">
-          <label class="field-label" for="api-endpoint">API endpoint</label><input class="field-control" id="api-endpoint" type="url" placeholder="https://your-provider.example/v1/chat/completions" />
-          <label class="field-label" for="api-model">Model name</label><input class="field-control" id="api-model" type="text" placeholder="provider/model-name" />
+        <div class="key-field">
+          <input class="field-control" id="api-key" type="password" autocomplete="off" placeholder="Paste your secret key" />
+          <button id="reveal-key" type="button" aria-label="Show API key">Show</button>
         </div>
-        <label class="field-label" for="model-select">Model</label>
-        <select class="field-control" id="model-select"><option value="openai/gpt-4o-mini">GPT-4o mini · OpenRouter</option><option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku · OpenRouter</option><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash · OpenRouter</option></select>
-        <p class="security-note"><span>◈</span> Your key is never sent to Orbit's servers. Treat this browser like any other place you enter a secret.</p>
+
+        <div id="custom-fields" class="custom-fields hidden">
+          <label class="field-label" for="api-endpoint">API endpoint</label>
+          <input class="field-control" id="api-endpoint" type="url" placeholder="https://your-provider.example/v1/chat/completions" />
+          <label class="field-label" for="api-model">Model name</label>
+          <input class="field-control" id="api-model" type="text" placeholder="provider/model-name" />
+        </div>
+
+        <label class="field-label" id="model-label" for="model-select">Model</label>
+        <select class="field-control" id="model-select">
+          <option value="openai/gpt-4o-mini">GPT-4o mini · OpenRouter</option>
+          <option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku · OpenRouter</option>
+          <option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash · OpenRouter</option>
+        </select>
+
+        <p class="security-note">Keep provider keys limited to appropriate usage. Browser-based keys are visible to this browser and its extensions.</p>
         <p class="settings-error" id="settings-error" role="alert"></p>
-        <div class="dialog-actions"><button class="secondary-button" id="forget-key" type="button">Disconnect</button><button class="primary-button" id="save-settings" type="button">Save connection <span>→</span></button></div>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="forget-key" type="button">Disconnect</button>
+          <button class="primary-button" id="save-settings" type="button">Save connection →</button>
+        </div>
       </form>
     </dialog>
 
-    <dialog class="settings-dialog notes-dialog" id="notes-dialog" aria-labelledby="notes-title">
-      <section class="settings-card">
-        <button class="dialog-close" id="close-notes" type="button" aria-label="Close saved notes">×</button>
-        <div class="dialog-mark note-mark">▤</div>
-        <p class="eyebrow">KEEP THE GOOD BITS</p>
+    <dialog class="dialog notes-dialog" id="notes-dialog" aria-labelledby="notes-title">
+      <section class="dialog-card">
+        <button class="dialog-close" id="close-notes" type="button" aria-label="Close field notes">×</button>
+        <p class="eyebrow">Across conversations</p>
         <h2 id="notes-title">Field notes</h2>
-        <p class="dialog-intro">Save useful answers here, across conversations. Notes live only in this browser.</p>
+        <p class="dialog-intro">Useful answers saved here remain in this browser.</p>
         <div class="saved-notes" id="saved-notes"></div>
       </section>
     </dialog>
